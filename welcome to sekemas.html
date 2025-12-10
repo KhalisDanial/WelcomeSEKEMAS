@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Display</title>
+<style>
+  /* Fullscreen background */
+  body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #FFD54F, #FF8A65, #4FC3F7);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    overflow: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .welcome-container {
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    font-size: 8vw; /* responsive size for large screen */
+    margin: 0;
+    animation: bounce 2s infinite;
+  }
+
+  h2 {
+    font-size: 12vw;
+    margin: 0;
+    animation: pulse 2s infinite;
+  }
+
+  /* Bounce animation for "Welcome To" */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Pulse animation for school name */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Optional: floating balloons */
+  .balloon {
+    position: absolute;
+    width: 50px;
+    height: 70px;
+    border-radius: 50%;
+    animation: float 5s ease-in-out infinite;
+    opacity: 0.8;
+  }
+
+  .balloon:nth-child(1) { background: #FFCDD2; left: 10%; animation-delay: 0s;}
+  .balloon:nth-child(2) { background: #C5E1A5; left: 30%; animation-delay: 1s;}
+  .balloon:nth-child(3) { background: #81D4FA; left: 50%; animation-delay: 2s;}
+  .balloon:nth-child(4) { background: #FFD54F; left: 70%; animation-delay: 3s;}
+  .balloon:nth-child(5) { background: #FF8A65; left: 90%; animation-delay: 4s;}
+
+  @keyframes float {
+    0% { transform: translateY(100vh); }
+    50% { transform: translateY(50vh); }
+    100% { transform: translateY(-10vh); }
+  }
+</style>
+</head>
+<body>
+
+<div class="welcome-container">
+  <h1>Welcome To</h1>
+  <h2>SEKEMAS</h2>
+</div>
+
+<!-- Balloons -->
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+</body>
+</html>
